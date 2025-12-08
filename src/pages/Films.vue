@@ -1,94 +1,65 @@
 <template>
-  <div class="films">
-    <h1>Films</h1>
-    <div class="film-grid">
-      <router-link
-          v-for="film in films"
-          :key="film.id"
-          :to="`/films/${film.id}`"
-          class="film-card"
-      >
-        <img :src="film.image" :alt="film.title" />
+  <div class="films-page">
+    <h1>A24 Films</h1>
+    <div class="films-grid">
+      <div class="film-card" v-for="film in films" :key="film.id">
+        <img :src="film.poster" :alt="film.title" class="poster"/>
         <h2>{{ film.title }}</h2>
-      </router-link>
+        <p>{{ film.year }}</p>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import midsommar from "../assets/midsommar.jpg";
+import hereditary from "../assets/hereditary.jpg";
+import lighthouse from "../assets/thelighthouse.jpg";
+
 export default {
-  name: "Films",
+  name: "FilmsPage",
   data() {
     return {
       films: [
-        { id: 1, title: "Film One", image: "/public/placeholder1.jpg", description: "Description for Film One." },
-        { id: 2, title: "Film Two", image: "/public/placeholder2.jpg", description: "Description for Film Two." },
-        { id: 3, title: "Film Three", image: "/public/placeholder3.jpg", description: "Description for Film Three." }
+        { id: 1, title: "Midsommar", year: 2019, poster: midsommar },
+        { id: 2, title: "Hereditary", year: 2018, poster: hereditary },
+        { id: 3, title: "The Lighthouse", year: 2019, poster: lighthouse }
       ]
-    }
+    };
   }
-}
+};
 </script>
 
+
 <style scoped>
-.films {
-  padding: 1rem;
-  width: 100%;
-  background-color: transparent;
-}
-
-.films h1 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+.films-page {
+  padding: 7rem;
+  font-family: "Big Sans", sans-serif;
+  align-content: flex-start;
+  background-color: #0c0c0c; /* matches navbar-dark */
+  min-height: 100vh;
   color: #fff;
-  text-align: left;
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-.film-grid {
+.films-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
 .film-card {
-  display: block;
-  background-color: #111;
-  border-radius: 6px;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.3s ease;
-  text-decoration: none;
-  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.film-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 15px #13533EFF, 0 0 25px #13533EFF inset;
-}
-
-.film-card img {
+.poster {
   width: 100%;
-  display: block;
-}
-
-.film-card h2 {
-  padding: 0.5rem;
-  font-size: 1rem;
-  text-align: left;
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-@media(min-width: 600px) {
-  .film-grid { grid-template-columns: repeat(2, 1fr); }
-  .film-card h2 { font-size: 1.2rem; }
-}
-
-@media(min-width: 900px) {
-  .film-grid { grid-template-columns: repeat(3, 1fr); }
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 1rem;
 }
 </style>
 
