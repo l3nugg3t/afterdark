@@ -1,0 +1,45 @@
+@import './variables';
+
+
+html, body, #app { height: 100%; }
+body {
+  background: $bg;
+  color: $text;
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+a { color: $text; }
+
+
+.texture-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/src/assets/noise.png');
+  opacity: $grain-opacity;
+  pointer-events: none;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+
+.btn-neon {
+  border: 1px solid rgba($neon-blue, 0.18);
+  padding: 10px 16px;
+  background: transparent;
+  color: $text;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+
+.btn-neon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba($neon-blue, 0.12);
+}
