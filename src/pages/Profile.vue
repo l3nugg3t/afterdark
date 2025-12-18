@@ -45,7 +45,6 @@ export default { name: "Profile" }
   opacity: 0; /* start invisible */
 }
 
-/* Staggered animation delay for profile cards */
 .stat-card:nth-child(1) { animation-delay: 0.2s; }
 .stat-card:nth-child(2) { animation-delay: 0.4s; }
 .stat-card:nth-child(3) { animation-delay: 0.6s; }

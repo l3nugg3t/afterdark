@@ -17,8 +17,8 @@ export default {
       <div class="nav-left">
         <router-link to="/" class="nav-link">Home</router-link>
         <router-link to="/films" class="nav-link">Films</router-link>
-        <router-link to="/about" class="nav-link">About</router-link>
         <router-link to="/profile" class="nav-link">Profile</router-link>
+        <router-link to="/about" class="nav-link">About</router-link>
       </div>
 
       <div class="nav-right">
@@ -32,60 +32,52 @@ export default {
 
 <style>
 /* Global reset */
-html, body, #app {
+html, body {
   margin: 0;
   padding: 0;
+  background-color: #000 !important;
   height: 100%;
-  background-color: transparent;
-  color: #fff;
-  font-family: Helvetica, Arial, sans-serif;
 }
 
-/* App container */
+
 #app {
-  display: flex;
-  flex-direction: column;
   min-height: 100vh;
+  background-color: #000;
 }
 
 /* Navbar */
 .navbar {
-  position: absolute;   /* overlays hero image */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 200;
 
   display: flex;
-  justify-content: space-between; /* links left, logo right */
+  justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
 
-  background: transparent;  /* fully see-through */
+  background: transparent;
   font-weight: 300;
   text-transform: uppercase;
   font-family: Helvetica, Arial, sans-serif;
 }
 
-/* Left side links */
 .nav-left {
   display: flex;
   gap: 2rem;
 }
 
-/* Right side logo */
 .nav-right .logo {
-  height: 42px;   /* logo size */
+  height: 42px;
   width: auto;
   cursor: pointer;
 
-  /* Add space from the right edge */
-  margin-right: 3.8rem; /* adjust as needed */
+  margin-right: 3.8rem;
   padding-top: 1rem;
 }
 
-
-/* Nav links */
 .nav-link {
   position: relative;
   color: #fff;

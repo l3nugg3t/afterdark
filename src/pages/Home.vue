@@ -29,9 +29,8 @@ export default { name: "Home" }
   background-repeat: no-repeat;
 }
 
-
 .hero {
-  max-width: 600px; /* keeps text readable on large screens */
+  max-width: 600px;
 }
 
 .hero h1 {
@@ -76,6 +75,11 @@ export default { name: "Home" }
   .hero h1 { font-size: 2.5rem; }
   .hero p { font-size: 1.2rem; }
 }
+
+body, h1, h2, h3, h4, h5, h6, p, a, li, span, div {
+  font-family: Helvetica, Arial, sans-serif !important;
+}
+
 </style>
 
 
