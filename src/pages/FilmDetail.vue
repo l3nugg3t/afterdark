@@ -276,12 +276,17 @@ export default {
 
 <style scoped>
 .film-detail {
-  padding: 8rem;
+  padding-top: 9rem;       /* 👈 space for fixed navbar */
+  padding-left: 7rem;
+  padding-right: 7rem;
+  padding-bottom: 7rem;
+
   background-color: #000;
   color: #fff;
   font-family: Helvetica, Arial, sans-serif;
   min-height: 100vh;
 }
+
 
 .back-btn {
   display: inline-block;
@@ -411,6 +416,15 @@ button:hover {
 
 .review-form button {
   align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  .film-detail {
+    padding-top: 11rem;    /* 👈 navbar + breathing room */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-bottom: 3rem;
+  }
 }
 
 </style>

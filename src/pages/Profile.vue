@@ -38,6 +38,9 @@ export default { name: "Profile" }
   }
 }
 
+.profile {
+  padding-top: 96px;
+}
 .about h1, .about p,
 .profile h1, .profile p,
 .stat-card {

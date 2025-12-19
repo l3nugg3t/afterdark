@@ -1,7 +1,11 @@
 <template>
   <div class="home">
     <div class="hero">
-      <h1>Discover the Dark Cinema You’ll Remember.</h1>
+      <h1>
+        Discover the Dark Cinema<br />
+        You’ll Remember.
+      </h1>
+
       <p>Explore horror films, write reviews, and dive into the world after dark.</p>
       <router-link to="/films" class="btn">Browse Films</router-link>
     </div>
@@ -18,65 +22,81 @@ export default { name: "Home" }
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  min-height: calc(100vh - 60px);
-  width: 100%;
-  padding: 2rem;
 
-  /* FULLSCREEN BACKGROUND IMAGE */
-  background-image: url('../assets/hero.jpg');
+  /* full viewport hero */
+  min-height: 100vh;
+  width: 100%;
+
+  /* spacing that scales */
+  padding: clamp(1.25rem, 4vw, 3rem);
+
+  /* background */
+  background-image: url("../assets/hero.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+/* keeps text readable on wide screens */
 .hero {
-  max-width: 600px;
+  max-width: 60rem;      /* wider container = fewer line breaks */
+  padding-top: 4rem;
 }
 
+/* Headline tuned for 2 lines */
 .hero h1 {
-  font-size: 10rem;
-  max-width: 100%;
+  max-width: 48rem;      /* controls line wrapping */
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  line-height: 1.08;
   font-weight: 300;
-  margin-bottom: 1rem;
+
+  margin: 0 0 1rem 0;
   color: #fff;
+
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px; /* slightly tighter */
   text-align: left;
-  padding-top: 3rem;
+
+  text-wrap: balance;
 }
 
+/* fluid body text */
 .hero p {
-  font-size: 1rem;
-  margin-bottom: 2rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  margin: 0 0 2rem 0;
   color: #ccc;
   text-align: left;
 }
 
+/* button scales subtly */
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.5rem;
-  background-color: #13533EFF;
-  opacity: 70%;
+  padding: 0.85rem 1.5rem;
+  background-color: #13533E;
+  opacity: 0.8;
   color: #fff;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
   border-radius: 4px;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-  text-align: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .btn:hover {
-  background-color: #13533EFF;
   transform: scale(1.05);
+  opacity: 1;
 }
 
-/* Tablet & desktop scaling */
-@media(min-width: 600px) {
-  .hero h1 { font-size: 2.5rem; }
-  .hero p { font-size: 1.2rem; }
+/* mobile tweaks */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 5rem; /* extra room for nav on small screens */
+  }
 }
 
-body, h1, h2, h3, h4, h5, h6, p, a, li, span, div {
+/* keep helvetica */
+.home,
+.home * {
   font-family: Helvetica, Arial, sans-serif !important;
 }
 

@@ -1,89 +1,113 @@
 <template>
   <nav class="navbar">
     <div class="nav-inner">
-      <router-link to="/" class="nav-link">Home</router-link>
-      <router-link to="/films" class="nav-link">Films</router-link>
-      <router-link to="/about" class="nav-link">About</router-link>
-      <router-link to="/profile" class="nav-link">Profile</router-link>
+      <div class="nav-links">
+        <router-link to="/" class="nav-link">Home</router-link>
+        <router-link to="/films" class="nav-link">Films</router-link>
+        <router-link to="/about" class="nav-link">About</router-link>
+        <router-link to="/profile" class="nav-link">Profile</router-link>
+      </div>
+
+      <img src="../assets/test.png" alt="Afterdark Logo" class="nav-logo" />
     </div>
   </nav>
 </template>
 
 <script>
-export default {
-  name: "Navbar"
-}
+export default { name: "Navbar" };
 </script>
 
 <style scoped>
-/* Navbar sits ABOVE the hero image with 0 background */
+/* NAVBAR CONTAINER */
 .navbar {
-  position: absolute;     /* overlays hero */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 200;           /* above everything */
+  z-index: 999;
 
-  background: transparent;  /* no box */
-  padding: 1rem 2rem;
+  background: transparent;
 
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  font-weight: 300;       /* thin A24 look */
+  padding: 1rem 1.25rem; /* reduced right padding */
+  box-sizing: border-box;
 }
 
-/* Layout: everything pushed left */
+/* FLEX ROW */
 .nav-inner {
   display: flex;
-  gap: 2rem;
   align-items: center;
+  width: 100%;
 }
 
-/* Nav links */
-.nav-link {
-  color: white;
+/* LINKS GROUP */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+/* LINKS */
+.nav-link,
+.nav-link:visited {
+  color: #fff;
   text-decoration: none;
   letter-spacing: 1px;
   font-size: 0.95rem;
+  font-family: Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 300;
   position: relative;
-  transition: color 0.3s ease;
 }
 
-/* Neon underline effect */
-/* Neon underline effect */
-/* Text hover color */
+/* HOVER COLOR */
 .nav-link:hover {
-  color: #13533EFF; /* matches the underline */
+  color: #13533E;
 }
 
-/* Neon underline effect */
+/* UNDERLINE */
 .nav-link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   bottom: -4px;
   width: 0%;
   height: 2px;
-  background-color: #13533EFF;
-  box-shadow: 0 0 10px #13533EFF;
-  transition: width 0.3s ease;
+  background-color: #13533E;
+  box-shadow: 0 0 10px #13533E;
+  transition: width 0.25s ease;
 }
 
 .nav-link:hover::after {
   width: 100%;
 }
 
-.router-link-active {
-  color: #13533EFF;
-  font-weight: 400;
+/* LOGO — THIS IS THE KEY FIX */
+.nav-logo {
+  margin-left: auto;       /* push right */
+  max-width: 120px;        /* HARD STOP so it never clips */
+  width: auto;
+  height: 36px;
+  display: block;
+  object-fit: contain;
 }
 
-/* Mobile */
+/* MOBILE */
 @media (max-width: 600px) {
-  .nav-inner {
-    flex-direction: column;
-    align-items: flex-start;
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-links {
     gap: 1rem;
   }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .nav-logo {
+    height: 26px;
+    max-width: 96px;
+  }
 }
+
 </style>
