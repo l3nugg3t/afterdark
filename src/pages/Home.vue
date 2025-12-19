@@ -1,14 +1,11 @@
 <template>
   <div class="home">
     <div class="hero">
-      <h1>
-        Discover the Dark Cinema<br />
-        You’ll Remember.
-      </h1>
-
-      <p>Explore horror films, write reviews, and dive into the world after dark.</p>
-      <router-link to="/films" class="btn">Browse Films</router-link>
+      <h1 class="hero-title">Discover the Dark Cinema You’ll Remember.</h1>
+      <p class="hero-subtitle">Explore horror films, write reviews, and dive into the world after dark.</p>
+      <router-link to="/films" class="btn hero-cta">Browse Films</router-link>
     </div>
+
   </div>
 </template>
 
@@ -74,7 +71,7 @@ export default { name: "Home" }
   display: inline-block;
   padding: 0.85rem 1.5rem;
   background-color: #13533E;
-  opacity: 0.8;
+  opacity: 5%;
   color: #fff;
   text-decoration: none;
   font-weight: 700;
@@ -84,7 +81,7 @@ export default { name: "Home" }
 
 .btn:hover {
   transform: scale(1.05);
-  opacity: 1;
+  opacity: 3;
 }
 
 /* mobile tweaks */
@@ -93,11 +90,47 @@ export default { name: "Home" }
     padding-top: 5rem; /* extra room for nav on small screens */
   }
 }
-
 /* keep helvetica */
 .home,
 .home * {
   font-family: Helvetica, Arial, sans-serif !important;
+}
+
+/* Subtle load-in animation */
+.hero-title,
+.hero-subtitle,
+.hero-cta {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: heroIn 700ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Stagger */
+.hero-subtitle {
+  animation-delay: 120ms;
+}
+
+.hero-cta {
+  animation-delay: 240ms;
+}
+
+@keyframes heroIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-subtitle,
+  .hero-cta {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 </style>

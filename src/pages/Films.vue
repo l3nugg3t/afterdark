@@ -1,23 +1,32 @@
 <template>
   <div class="films-page">
-    <div v-for="studio in studios" :key="studio.name" class="studio-section">
-      <h2 class="studio-title">{{ studio.name }}</h2>
-      <div class="films-row">
-        <!-- Make the entire card clickable using router-link -->
-        <router-link
-            v-for="film in studio.films"
-            :key="film.id"
-            :to="`/films/${film.id}`"
-            class="film-card"
-        >
-          <div class="poster-wrap">
-            <img :src="film.poster" :alt="film.title" class="poster" />
-          </div>
 
-          <p class="film-title">{{ film.title }} ({{ film.year }})</p>
-        </router-link>
+    <div class="page-hero films-hero">
+      <div class="page-hero-inner">
+        <h1>Films</h1>
+        <p>Browse different studios and dive into the details.</p>
       </div>
     </div>
+
+    <div class="page-content">
+      <div v-for="studio in studios" :key="studio.name" class="studio-section">
+        <h2 class="studio-title">{{ studio.name }}</h2>
+        <div class="films-row">
+          <router-link
+              v-for="film in studio.films"
+              :key="film.id"
+              :to="`/films/${film.id}`"
+              class="film-card"
+          >
+            <div class="poster-wrap">
+              <img :src="film.poster" :alt="film.title" class="poster" />
+            </div>
+            <p class="film-title">{{ film.title }} ({{ film.year }})</p>
+          </router-link>
+        </div>
+      </div>
+    </div>
+
   </div>
 </template>
 
@@ -49,7 +58,7 @@ export default {
     return {
       studios: [
         {
-          name: "A24 Horror",
+          name: "A24",
           films: [
             { id: 1, title: "Hereditary", year: 2018, poster: hereditary },
             { id: 2, title: "Midsommar", year: 2019, poster: midsommar },
@@ -98,7 +107,6 @@ html, body {
 }
 
 .films-page {
-  padding: 7rem;
   background-color: #000;
   min-height: 100vh;
   color: #fff;
@@ -170,4 +178,63 @@ html, body {
   margin-top: 0.5rem;
   font-size: 0.9rem;
 }
+.page-hero {
+  height: min(52vh, 520px);
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+
+  padding: clamp(1.25rem, 4vw, 3rem);
+  box-sizing: border-box;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+
+  /* room for fixed navbar overlay */
+  padding-top: 64px;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 60rem;
+  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.page-hero-inner h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.6px;
+}
+
+.page-hero-inner p {
+  margin: 0.75rem 0 0 0;
+  text-transform: none;
+  color: #ccc;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+
+.films-hero {
+  background-image: url("../assets/hero-films.jpg");
+}
+
+.page-content {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+
 </style>

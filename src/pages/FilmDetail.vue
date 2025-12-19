@@ -426,6 +426,7 @@ button:hover {
     padding-bottom: 3rem;
   }
 }
+.filmdetail-hero  { background-image: url("../assets/hero-detail.jpg"); }
 
 </style>
 
